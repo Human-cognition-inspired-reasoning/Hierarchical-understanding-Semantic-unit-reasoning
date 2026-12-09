@@ -1,21 +1,11 @@
-# Bidirectional Predictive Coding for Hierarchical Reasoning
+**Aligned Bidirectional Predictive Coding — A Human Cognition-Inspired Framework for Hierarchical Inference**
 
-**BPC — A Human Cognition-Inspired Framework for Hierarchical Inference**
-
-**Hojin Jang Research Team · Department of Brain and Cognitive Engineering, Korea University**
 
 [![Python](https://img.shields.io/badge/Python-3-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Implementation-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 ![Status](https://img.shields.io/badge/Status-Research%20in%20Progress-lightgrey)
 
-Research implementation of **Bidirectional Predictive Coding (BPC)**, developed as part of the *Human Cognition-Inspired Reasoning* project (Hierarchical Understanding and Semantic-Unit Reasoning, Year 1, 2026).
-
-## Abstract
-
-Hierarchical reasoning requires more than the sequential transformation of input information: high-level contextual representations must interact with lower-level observations to form coherent internal representations. Inspired by reciprocal information processing in the brain, we develop **Bidirectional Predictive Coding (BPC)**, an energy-based framework that integrates bottom-up and top-down prediction across neural hierarchies. Unlike unidirectional predictive coding, BPC introduces two complementary prediction pathways between adjacent layers and iteratively updates latent states by minimizing their joint prediction energy. We further investigate alignment between the two pathways and conflicts between their state-update gradients to characterize learning stability in deep networks. This framework serves as a computational foundation for context-preserving semantic representations and human cognition-inspired hierarchical reasoning. The current implementation focuses on controlled image classification experiments and the analysis of hierarchical inference dynamics.
-
 ## Method
-
 ### Bidirectional predictive coding
 
 BPC associates each adjacent pair of layers with a bottom-up prediction function and a top-down prediction function. Latent states are refined through local prediction discrepancies in both directions.
@@ -155,23 +145,5 @@ python bp_train.py --model MLP4 --dataset CIFAR10 \
 | `--weight_init` | Weight initialization method |
 | `--seed` | Random seed |
 
-Use `--help` on the corresponding script for available arguments. Learning rates and weight decay are currently configured within the training scripts. Commands above are examples based on the existing interfaces, not independently reproduced paper configurations.
 
-## Evaluation and Analysis
-
-The experiments are designed to characterize BPC along three axes:
-
-| Evaluation | Measurements |
-| :--- | :--- |
-| **Predictive performance** | Classification accuracy across network depths and activation functions. |
-| **Inference dynamics** | Layer-wise directional prediction errors, energy trajectories, and state-update magnitudes. |
-| **Learning stability** | Gradient conflict, weight alignment, and the effects of alignment and gradient projection. |
-
-The base training script logs experiments through Weights & Biases and saves diagnostic tensors (prediction errors, states, weights, gradients, and alignment angles) under `result/BPC/`.
-
-The present image classification experiments assess the underlying hierarchical prediction mechanism. Direct evaluation of semantic context preservation and complex reasoning remains an objective of ongoing research.
-
-## Project and Acknowledgments
-
-This work is conducted by the **Hojin Jang Research Team at Korea University** as part of the hierarchical understanding research track of the Human Cognition-Inspired Reasoning project. The first-year research (2026) focuses on designing brain-inspired mechanisms for preserving implicit context. BPC is developed as a foundation for subsequent work on local context control and hierarchical inference.
 
